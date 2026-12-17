@@ -137,7 +137,8 @@ function resolve(pos,list,votes,floors,top,final){const ids=Object.keys(pos),n={
   if(final&&w)g+=WRITER;m.c=m.d=p.f;m.g=g;p.pts=Math.max(0,p.pts+g);P[id]=p;mv[id]=m}
  /* surprises: nobody is warned, anybody below the top can be picked */
  const open=shuffle(ids.filter(i=>P[i].f<top));let k=!final&&Math.random()<.55?Math.max(1,Math.round(ids.length/6)):0;
- if(!final&&Math.random()<.5){const t=open.filter(i=>P[i].f>0).slice(0,1+rnd(Math.ceil(ids.length/3)));for(const i of t){mv[i].e='meteor';P[i].f=mv[i].d=Math.max(0,P[i].f-1-rnd(2))}}
+ if(!final&&Math.random()<.5){const t=open.filter(i=>P[i].f>0).slice(0,1+rnd(Math.ceil(ids.length/3)));/* a storm is only a storm: no boosts, comets or swaps in the same round */
+  if(t.length)k=0;for(const i of t){mv[i].e='meteor';P[i].f=mv[i].d=Math.max(0,P[i].f-1-rnd(2))}}
  for(const id of open){if(!k)break;if(mv[id].e||mv[id].sw)continue;const p=P[id],low=Math.min(...ids.map(i=>P[i].f)),opt=['rocket','rocket','comet','dust','flare'];if(p.f>3)opt.push('hole');if(p.f>low+1&&p.f<top*.75)opt.push('alien');
   const o=open.filter(i=>i!==id&&!mv[i].e&&!mv[i].sw&&P[i].f!==p.f);if(o.length)opt.push('worm');const e=any(opt),m=mv[id];k--;m.e=e;
   if(e==='rocket'||e==='comet')p.f=Math.min(top-1,p.f+(e==='rocket'?3:4));if(e==='hole')p.f-=3;if(e==='alien')p.f=low;if(e==='dust')p.pts+=20;if(e==='flare')p.pts=Math.max(0,p.pts-20);
