@@ -20,7 +20,7 @@ button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default;
 .ghost{background:none;border:2px solid var(--line)}
 input,textarea,select{width:100%;font-size:16px;background:var(--deep);border:2px solid var(--line);border-radius:3px;padding:11px 13px;min-height:46px}
 textarea{min-height:120px;resize:vertical}label{font-weight:700;display:block;margin-bottom:6px}
-#app{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);height:100dvh}
+#app{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:100dvh}
 #stage{position:relative;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #panel{overflow-y:auto;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:16px}
 #panel>:first-child{margin-top:auto}#panel>:last-child{margin-bottom:auto}
@@ -57,17 +57,9 @@ dl{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 12px;align-item
 @media (max-width:560px),(max-width:760px) and (orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:29dvh minmax(0,1fr)}#panel{padding:10px 16px 16px;gap:10px}.ans button{min-height:50px;font-size:16px;padding:1px 10px 1px 4px;grid-template-columns:40px minmax(0,1fr)}.ans i{width:40px;height:40px;font-size:17px}.ans{gap:6px}#top{top:8px;right:8px;gap:6px}#top button{padding:4px 10px}.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.cols button{width:100%;max-width:44px;min-height:0;aspect-ratio:1}.next svg{width:22px;height:22px}.next div{font-size:13px;padding:4px 1px}.next span{display:none}.looks button{height:54px}.looks button svg{height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{position:relative}
-#host{position:absolute;left:10px;top:8px;z-index:2;width:clamp(130px,13.6vw,190px);background:none;padding:0;min-height:0;text-align:left;border-radius:3px;display:block}
-#host:hover{filter:none}#host svg{width:clamp(92px,10vw,132px);display:block;overflow:visible}
-#bub{display:block;background:#f3f7f1;color:#0d2a33;font-weight:700;font-size:14px;line-height:1.28;padding:8px 11px;border-radius:3px;margin-top:7px;position:relative;box-shadow:0 4px 0 #0005;transform-origin:40px 0}
-#bub::before{content:"";position:absolute;left:38px;top:-9px;border:6px solid transparent;border-top:0;border-bottom:10px solid #f3f7f1}
-#bub.in{animation:bubin .32s cubic-bezier(.2,1.7,.4,1)}#host:not(.say) #bub{visibility:hidden}
-#vo{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#f3f7f1;background:#07191fdd;border-radius:3px;padding:3px 8px}
-@keyframes bubin{from{transform:scale(.6);opacity:0}}
-@keyframes flt{50%{transform:translateY(-4px) rotate(2deg)}}@keyframes jaw{50%{transform:scaleY(.25)}}@keyframes blk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes dsh{50%{transform:rotate(9deg)}}@keyframes wav{50%{opacity:.15}}
-#host .bod{animation:flt 3.4s ease-in-out infinite;transform-origin:60px 60px}#host .eye{animation:blk 4.2s infinite;transform-origin:60px 56px}#host .dish{animation:dsh 2.6s ease-in-out infinite;transform-origin:60px 30px}
-#host .jaw{transform-origin:60px 77px;transform:scaleY(.35)}#host.talk .jaw{animation:jaw .22s infinite}#host .wv{opacity:0}#host.talk .wv{opacity:1;animation:wav .5s infinite}
-@media (max-width:560px),(max-width:760px) and (orientation:portrait){#app{grid-template-rows:27dvh auto minmax(0,1fr)!important}#host{position:static;width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 10px;background:#07191f;border-radius:0;min-height:56px}#host svg{width:54px}#bub{margin:0;font-size:14px;padding:6px 10px;line-height:1.25;box-shadow:none}#bub::before{left:-9px;top:12px;border:6px solid transparent;border-left:0;border-right:10px solid #f3f7f1}#vo{margin:0;background:#1d504d}}
+
+
+@media (max-width:560px),(max-width:760px) and (orientation:portrait){#app{grid-template-rows:34dvh auto minmax(0,1fr)!important}}
 
 /* cockpit panel */
 #panel{background:linear-gradient(90deg,#8fe3ff22,transparent 3px),repeating-linear-gradient(0deg,transparent 0 39px,#8fe3ff0a 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#8fe3ff0a 39px 40px),var(--bg)}
@@ -80,8 +72,7 @@ button{background:#243440;letter-spacing:.01em}.go{background:linear-gradient(18
 .tiles b{background:#101a22;color:var(--ice);box-shadow:inset 0 0 0 2px #3f6675;border-radius:4px}.tiles b.ok{background:#0f3a33;color:#8dffd0;box-shadow:inset 0 0 0 2px #6ef0b8}.tiles b.no{background:#40170f;color:#ffb3a3;box-shadow:inset 0 0 0 2px #ff6f5e}
 .time{height:6px}.time div{background:linear-gradient(90deg,#ff5a2e,#ffe27a)}.looks button{background:#141d26}.looks [aria-pressed=true]{background:#12434a;border-color:var(--ice)}.cols button{border-radius:50%}
 input:focus{border-color:var(--ice)}#top button{background:#141d26e6}
-#bub{background:#0e1820f2;color:#e8fbff;box-shadow:inset 0 0 0 1.5px #8fe3ff}#bub::before{border-bottom-color:#8fe3ff}
-@media (max-width:560px),(max-width:760px) and (orientation:portrait){#bub::before{border-right-color:#8fe3ff;border-bottom-color:transparent}#host{background:#0a1016}#vo{background:#243440}}
+@media (max-width:560px),(max-width:760px) and (orientation:portrait){}
 .lead{font-variant-numeric:tabular-nums;font-weight:600}.lead>div{display:grid;grid-template-columns:26px minmax(0,1fr) 74px 58px;gap:8px;align-items:center;padding:3px 10px;border-bottom:1px solid #8fe3ff1f}.lead>div>:nth-child(n+3){text-align:right}.lead .lh{color:var(--ice);font-size:13px;border-color:#8fe3ff66}.lead svg{width:26px;height:30px;flex:none}.lead .who{display:flex;align-items:center;gap:8px}.lead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lead .me{background:#8fe3ff1c}.lead>div:nth-child(2){color:#ffe27a}
 #bMenu,#mapB{display:none}#top button{position:relative}
 @media (max-width:560px),(max-width:760px) and (orientation:portrait),(min-width:561px) and (max-height:520px){#bMenu{display:block}#top{flex-direction:column;align-items:flex-end;gap:6px}#top:not(.open) button:not(#bMenu){display:none}#top button{min-height:44px;background:#141d26}}
@@ -89,17 +80,17 @@ input:focus{border-color:var(--ice)}#top button{background:#141d26e6}
  body.map #app{grid-template-rows:minmax(0,1fr) auto 0!important}body.map #panel{display:none}}
 /* a phone on its side: whole pyramid on the left, host and controls on the right */
 @media (min-width:561px) and (max-height:520px){#app{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}#stage{grid-column:1;grid-row:1/3}
- #host{position:static;grid-column:2;grid-row:1;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 10px;background:#0a1016;border-radius:0;min-height:48px}#host svg{width:44px}#bub{margin:0;font-size:13px;line-height:1.2;padding:5px 9px;box-shadow:inset 0 0 0 1.5px #8fe3ff}#bub::before{left:-9px;top:10px;border:6px solid transparent;border-left:0;border-right:10px solid #8fe3ff}#vo{margin:0;background:#243440}
  #panel{grid-column:2;grid-row:2;padding:8px 14px 12px;gap:8px}h1{font-size:30px}h2{font-size:19px}.tiles{gap:6px}.tiles b{font-size:22px}.ans{gap:6px}.ans button{min-height:44px;font-size:15px;padding-block:6px!important}.go{min-height:46px;font-size:16px}input{min-height:44px;padding:8px 12px}.looks button{height:46px}.looks button svg{height:38px}.cols button{width:38px;min-height:38px}.code{font-size:44px}.ph{padding:7px 12px}.ph strong{font-size:16px}p[style]{font-size:15px!important}}
+
+#top{flex-direction:column;align-items:flex-end}
+/* the announcer is only a voice; with the voice off his words show as a caption */
+#cap{position:absolute;left:16px;bottom:14px;z-index:2;max-width:min(46%,420px);color:#e8fbff;font-weight:600;font-size:15px;line-height:1.3;background:#0a1016e6;border-left:2px solid #8fe3ff;padding:7px 12px}#cap:empty{display:none}
+@media (max-width:560px),(max-width:760px) and (orientation:portrait),(min-width:561px) and (max-height:520px){#cap{position:static;max-width:none;width:100%;font-size:14px;padding:6px 14px}}
+@media (min-width:561px) and (max-height:520px){#cap{grid-column:2;grid-row:1}}
 </style></head><body>
 <div id="app"><div id="stage"><canvas id="cv" role="img" aria-label="A pyramid of hovering metal decks in space with the players climbing it"></canvas>
-<button id="mapB">Whole pyramid</button><div id="top"><button id="bMenu" aria-expanded="false">Menu</button><button id="bHelp">Rules</button><button id="bSnd" aria-pressed="true">Sound on</button><button id="bLeave" hidden>Leave</button></div></div>
-<button id="host" aria-label="Big Static, the host. Press to turn his voice on or off"><svg viewBox="0 0 120 108" aria-hidden="true"><g class="bod"><path d="M2 44h27l3 38H6zM118 44H91l-3 38h26z" fill="#12303c"/><path d="M3 57h27M5 70h26M15 44l3 38M117 57H90M115 70H89M105 44l-3 38" stroke="#8fe3ff" stroke-width="1.300"/><path d="M28 63h10M82 63h10" stroke="#a6b8c1" stroke-width="5"/>
-<g class="dish"><path d="M60 34V20" stroke="#a6b8c1" stroke-width="4"/><path d="M38 7q22 25 44 0z" fill="#eef6f8"/><path d="M42 10q18 14 36 0" stroke="#8fe3ff" stroke-width="1.500" fill="none"/><path d="M60 14V4" stroke="#ff6a3d" stroke-width="3"/><circle cx="60" cy="3" r="3.500" fill="#ff6a3d"/></g>
-<path d="M44 31h32l12 12v36L76 94H44L32 79V43z" fill="#d5e2e7"/><path d="M60 31h16l12 12v36L76 94H60z" fill="#9fb2bc"/><path d="M33 52q4-25 27-25t27 25" stroke="#232f38" stroke-width="5" fill="none"/><rect x="26" y="46" width="13" height="22" rx="4" fill="#ff6a3d"/><rect x="81" y="46" width="13" height="22" rx="4" fill="#ff6a3d"/>
-<path d="M41 44h38l3 8-6 12H44l-6-12z" fill="#0a1117"/><g class="eye"><path d="M46 56l5-6 5 6M64 56l5-6 5 6" stroke="#8fe3ff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-<path d="M44 69h32v17H44z" fill="#0a1117"/><g class="jaw"><path d="M48 73v8M53 70v14M58 72v10M63 69.500v15M68 72v10M73 74v7" stroke="#ff8a5c" stroke-width="3" stroke-linecap="round"/></g></g>
-<path class="wv" d="M26 14q-8 8-4 18M18 8q-13 13-6 30M94 14q8 8 4 18M102 8q13 13 6 30" stroke="#8fe3ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span id="bub"></span><span id="vo">Voice off</span></button>
+<button id="mapB">Whole pyramid</button><div id="top"><button id="bMenu" aria-expanded="false">Menu</button><button id="bHelp">Rules</button><button id="bSnd" aria-pressed="true">Sound on</button><button id="bVo" aria-pressed="false">Announcer off</button><button id="bLeave" hidden>Leave</button></div></div>
+<div id="cap"></div>
 <main id="panel" aria-live="polite"></main></div><div id="toast" role="status"></div>
 <dialog id="help"></dialog>
 <script>
@@ -362,7 +353,7 @@ const menu=o=>{$('#top').classList.toggle('open',o);$('#bMenu').setAttribute('ar
 $('#bMenu').onclick=()=>menu();$('#stage').addEventListener('click',e=>{if(e.target===cv||e.target.id==='bHelp'||e.target.id==='bLeave')menu(false)});
 const mapView=o=>{document.body.classList.toggle('map',o);$('#mapB').textContent=document.body.classList.contains('map')?'Back':'Whole pyramid'};$('#mapB').onclick=()=>mapView();
 $('#bLeave').onclick=leave;$('#bHelp').onclick=()=>$('#help').showModal();
-$('#help').innerHTML=`<h2>How to play</h2><p style="margin-top:12px">Everyone gets the same letters. Make up a phrase with one word for each letter, in order. T W S could be "Tiny walruses sing".</p><p style="margin-top:10px">Then everyone votes, without seeing who wrote what. You can't vote for yourself. Cursing and sexual words are blocked. Rounds go from 3 letters up to 7, then start over. Every third round has a topic, and voters decide who stuck to it.</p><ul style="padding-left:20px;display:grid;gap:6px"><li><b>You wrote the top phrase:</b> climb 2.</li><li><b>You picked the top phrase:</b> climb 1.</li><li><b>Everybody else:</b> stays put.</li><li><b>Tied votes:</b> whoever handed theirs in first wins.</li><li><b>Same phrase as somebody else?</b> It becomes one entry and you share the win.</li></ul><p>You collect the stars printed on the platform where you stop, and lose them if it's a minus. <b>Most stars wins.</b></p><p style="margin-top:10px"><b>Final round:</b> when somebody gets to the last 3 platforms, the party barge drops 3 new decks worth ${DECKS.join(', ')} stars. From then on, writing the top phrase climbs 8 and earns ${WRITER} bonus stars, picking it climbs 5, and the game ends when somebody lands on a deck.</p><dl>${Object.keys(FL).map(k=>`<dt>${icon(k)}</dt><dd><b>${FL[k].n}.</b> ${FL[k].d}</dd>`).join('')}</dl><p>And space is space. Meteors can streak in after any normal round and knock random players down. Rockets, black holes and aliens don't warn you either.</p><p style="margin-top:10px">The loud one is <b>Big Static</b>. Tap him to turn his voice on. In a full room, turn it on for one device only.</p><button class="go" style="width:100%;margin-top:16px" onclick="this.closest('dialog').close()">Got it</button>`;
+$('#help').innerHTML=`<h2>How to play</h2><p style="margin-top:12px">Everyone gets the same letters. Make up a phrase with one word for each letter, in order. T W S could be "Tiny walruses sing".</p><p style="margin-top:10px">Then everyone votes, without seeing who wrote what. You can't vote for yourself. Cursing and sexual words are blocked. Rounds go from 3 letters up to 7, then start over. Every third round has a topic, and voters decide who stuck to it.</p><ul style="padding-left:20px;display:grid;gap:6px"><li><b>You wrote the top phrase:</b> climb 2.</li><li><b>You picked the top phrase:</b> climb 1.</li><li><b>Everybody else:</b> stays put.</li><li><b>Tied votes:</b> whoever handed theirs in first wins.</li><li><b>Same phrase as somebody else?</b> It becomes one entry and you share the win.</li></ul><p>You collect the stars printed on the platform where you stop, and lose them if it's a minus. <b>Most stars wins.</b></p><p style="margin-top:10px"><b>Final round:</b> when somebody gets to the last 3 platforms, the party barge drops 3 new decks worth ${DECKS.join(', ')} stars. From then on, writing the top phrase climbs 8 and earns ${WRITER} bonus stars, picking it climbs 5, and the game ends when somebody lands on a deck.</p><dl>${Object.keys(FL).map(k=>`<dt>${icon(k)}</dt><dd><b>${FL[k].n}.</b> ${FL[k].d}</dd>`).join('')}</dl><p>And space is space. Meteors can streak in after any normal round and knock random players down. Rockets, black holes and aliens don't warn you either.</p><p style="margin-top:10px">The <b>announcer</b> is a voice. He talks on the host's device, the big screen and in games against bots. Everyone else gets captions. Switch him on or off with the Announcer button.</p><button class="go" style="width:100%;margin-top:16px" onclick="this.closest('dialog').close()">Got it</button>`;
 
 /* ---------- the pyramid ---------- */
 const cv=$('#cv'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -428,7 +419,7 @@ const ease=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+
 function rock(x,y,z,t){const im=img('irock',()=>icon('rock'));g.save();g.translate(x,y);g.rotate(calm?0:t/500);if(im.complete&&im.naturalWidth)g.drawImage(im,-z/2,-z/2,z,z);g.restore()}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(60,t-last);last=t;if(!W||!H)return;
  const game=view==='room'&&S&&S.pos&&S.phase!=='lobby',fin=game?!!S.final:true,top=game?S.top:23,floors=game?S.floors:demo,el=t-phT,list=[];
- TOP=game?S.base:20;BH=Math.min(W/2-26,320);const whole=(innerHeight<=520&&innerWidth>560)||document.body.classList.contains('map'),span=top+(fin?3.5:2);RH=whole?Math.min(46,(H-50)/span):Math.max(W<480?40:27,Math.min(50,(H-158)/(top+1)));TW=RH*1.7;
+ TOP=game?S.base:20;BH=Math.min(W/2-26,390);const whole=(innerHeight<=520&&innerWidth>560)||document.body.classList.contains('map'),span=top+(fin?3.5:2);RH=whole?Math.min(46,(H-50)/span):Math.max(W<480?40:27,Math.min(50,(H-158)/(top+1)));TW=RH*1.7;
  const total=whole?span*RH+50:(top+(fin?3.4:1.6))*RH+116,fits=total<=H+4,mvOn=game&&S.phase==='move'&&S.res;
  if(game){const mv=S.res&&S.res.mv,ids=Object.keys(S.pos).filter(i=>P()[i]).sort();for(const id of ids){const l=lane(ids.indexOf(id),ids.length),a={id,l,f:S.pos[id].f,z:1};
    if(mv&&mv[id]&&S.phase==='reveal'){a.f=mv[id].a}
@@ -477,17 +468,17 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(60,t-last);last
  if(game&&!fits){const x=W-13,y0=H-14,h=H-84;g.fillStyle='#03090ecc';rr(x-8,y0-h-8,16,h+16,8);for(const a of list){const[,c]=ci(P()[a.id]),yy=y0-h*Math.min(1,a.f/top);g.fillStyle=COL[c];g.beginPath();g.arc(x,yy,a.id===me?6:4,0,7);g.fill();if(a.id===me){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}}}
  if(game&&(S.phase==='write'||S.phase==='vote')){const b=$('#tb');if(b)b.style.transform=`scaleX(${Math.max(0,Math.min(1,(S.until-now())/(S.until-S.at)))})`}}
 
-/* ---------- Big Static, the host. Everyone in a room hears the same line at the same time. ---------- */
+/* ---------- The announcer: a voice, never seen. Everyone in a room hears the same line at the same time. ---------- */
 /* {A} and {B} are players, {a} is what A came as, {n} a number, {p} a phrase */
 const LN={
-home:`You're tuned to Big Static, the loudest satellite in the sky! Grab a helmet and get in here!|One pyramid, zero working lifts, and a party upstairs! Who's climbing?|This is Big Static, live from way too high up! Pick a guest, pick a color, let's MOVE!`,
+home:`Welcome to the pyramid! Grab a helmet and get in here!|One pyramid, zero working lifts, and a party upstairs! Who's climbing?|Coming to you live from way too high up! Pick a guest, pick a color, let's MOVE!`,
 lobby:`{A} is in the building! Well, under it! The lift's still broken!|Fresh face on the dock! Make some noise for {A}!|I count {n} guests and one broken lift, people! I love those odds!|{A} showed up dressed as a {a}! Bold! Baffling! I respect it!|Stretch those legs, {A}! Do you HAVE legs? Stretch 'em anyway!`,
-gossip:`My sources say {A} packed nine sandwiches for this climb and told NOBODY!|{A} just whispered "I got this" to a hover deck! The deck has doubts!|Folks, {A} once lost a staring contest to a toaster! It was unplugged!|Word on the dock is {A} and {B} are sharing one brain cell, and it's {B}'s turn!|{A} is thinking SO hard my antenna's picking it up! It's mostly humming!|I've orbited this rock four thousand times and I've never seen a {a} sweat like {A}!|Breaking news! {A} has a strategy! Further news! It's "panic"!|{B} is giving {A} the side-eye! From space, that's a LOT of eye!|Ladies, gentlemen and kitchen appliances, keep your eyes on {A}!|{A} told me this was their warm-up! Their warm-up has a warm-up!|If confidence was rocket fuel, {A} would've left the solar system by now!|{A} alphabetizes their snacks! That's the kind of focus we're dealing with!|I asked {A} for a comment! They said "is this thing on?" It was NOT!|{A} and {B}, same pyramid, totally different haircuts! Electric!|Somebody tell {A} the helmet goes on the OUTSIDE!|{A} waved at a passing comet! The comet did not wave back! Cold!|They said a {a} could never climb a pyramid! {A} said "watch me" and then sat down!|{B} brought a map! {A} brought soup! We'll see who's right!|{A} just high-fived themselves! Missed!|I'm hearing {A} practiced for this in the bathtub! Dedication!|That's not static you're hearing, that's {A} chewing a pencil!|{A} named their helmet Kevin! Kevin's doing great out there!`,
+gossip:`My sources say {A} packed nine sandwiches for this climb and told NOBODY!|{A} just whispered "I got this" to a hover deck! The deck has doubts!|Folks, {A} once lost a staring contest to a toaster! It was unplugged!|Word on the dock is {A} and {B} are sharing one brain cell, and it's {B}'s turn!|{A} is thinking SO hard I can hear it from here! It's mostly humming!|I've called four thousand of these climbs and I've never seen a {a} sweat like {A}!|Breaking news! {A} has a strategy! Further news! It's "panic"!|{B} is giving {A} the side-eye! From space, that's a LOT of eye!|Ladies, gentlemen and kitchen appliances, keep your eyes on {A}!|{A} told me this was their warm-up! Their warm-up has a warm-up!|If confidence was rocket fuel, {A} would've left the solar system by now!|{A} alphabetizes their snacks! That's the kind of focus we're dealing with!|I asked {A} for a comment! They said "is this thing on?" It was NOT!|{A} and {B}, same pyramid, totally different haircuts! Electric!|Somebody tell {A} the helmet goes on the OUTSIDE!|{A} waved at a passing comet! The comet did not wave back! Cold!|They said a {a} could never climb a pyramid! {A} said "watch me" and then sat down!|{B} brought a map! {A} brought soup! We'll see who's right!|{A} just high-fived themselves! Missed!|I'm hearing {A} practiced for this in the bathtub! Dedication!|That's not static you're hearing, that's {A} chewing a pencil!|{A} named their helmet Kevin! Kevin's doing great out there!`,
 lead:`{A} is out front with {n} stars and walking like they own the place!|Look at {A} GO! {n} stars! Somebody check that {a} for rockets!|{A} is on top and the rest of you are getting a lovely view of their shoes!`,
 last:`{A} is in last place, or as I call it, the dramatic beginning!|Don't count out {A}! They're just letting everybody else test the decks!|{A} is taking the scenic route! Gorgeous down there this time of year!`,
 ice:`{A} is frozen solid, folks! Coolest player on the pyramid!|Somebody get {A} a blanket! Or a hair dryer! Or a sun!`,
 goo:`{A} is stuck in the goo! That's not a shoe any more, that's a commitment!|The goo has {A}! The goo loves {A}! The goo wants to meet the family!`,
-write:`Letters are LIVE! {A}, go, go, go!|Fresh letters, hot off the dish! Make it weird, people!|Pens up, brains on! {A} is already mouthing the words!|New letters, new legends! Who's got something ridiculous for me?`,
+write:`Letters are LIVE! {A}, go, go, go!|Fresh letters, hot off the press! Make it weird, people!|Pens up, brains on! {A} is already mouthing the words!|New letters, new legends! Who's got something ridiculous for me?`,
 vote:`Ohhh, the phrases are IN, and some of you should be very proud! Some of you!|Vote like your snacks depend on it!|Read 'em out loud! Do the voices! I always do the voices!|Somebody on this pyramid wrote THAT and I need to shake their hand!|{A} is reading every single one twice! Democracy, baby!|No names, no mercy! Pick the one that made you snort!`,
 win:`{A} takes it with {n}! Put "{p}" on a T-SHIRT!|"{p}"! Are you KIDDING me? {A}, take a bow!|The crowd goes BANANAS for {A}! {n}! Enormous!|"{p}"! That's poetry! That's art! That's {A}!`,
 tie:`It's a photo finish! {A} handed it in first and takes the whole thing!|Tied votes! But {A} has the fastest fingers in the galaxy!`,
@@ -503,9 +494,11 @@ flare:`Solar flare! {A}'s stars are extra crispy!`,
 worm:`Wormhole! {A} and somebody else just traded zip codes!`,
 final:`THE BARGE IS HERE! Three new decks, the final climb, and I am NOT calm!|FINAL CLIMB! Every step is huge! {A}, this is your movie!|Last call for legends! Big decks, big stars, big FEELINGS!`,
 end:`{A} WINS IT with {n} stars! Somebody wake up the moon!|That's the game! {A} is at the top of the world! Well, near a world!|{A}! Champion! Icon! Greatest {a} alive! What a night on the pyramid!`,
-after:`{B}, you were robbed! Not really! But you were FUN!|This is Big Static saying hydrate, high-five somebody, and run it back!|Great climb, everybody! Even {A}! ESPECIALLY {A}!`};
+after:`{B}, you were robbed! Not really! But you were FUN!|Hydrate, high-five somebody, and run it back!|Great climb, everybody! Even {A}! ESPECIALLY {A}!`};
 for(const k in LN)LN[k]=LN[k].split('|');
-let voice=store('eup-voice')==='1',beatK='',hideT,beatLine='';
+let voPref=store('eup-voice'),beatK='',beatLine='';
+/* one talker per room unless somebody asks for more: solo games, the host, the big screen */
+const voice=()=>!!window.speechSynthesis&&snd&&(voPref==='1'||(voPref!=='0'&&view==='room'&&!!S&&(solo||boss()||!!(P()[me]&&P()[me].v))));
 const h2=(a,b)=>Math.floor(hs(a*.37+1.3,b*.61+2.7)*1e6);
 function line(){const t=now();let k,sd,A,B,n=0,p='';
  if(view!=='room'||!S){const b=Math.floor(Date.now()/14000);return view==='home'?['h'+b,LN.home[b%3],'']:null}
@@ -522,11 +515,10 @@ function line(){const t=now();let k,sd,A,B,n=0,p='';
  const oth=pool.filter(i=>i!==A);B=oth.length?oth[h2(sd,12)%oth.length]:A;if(!P()[A])return null;
  const L=LN[kind],txt=kind==='gossip'?L[(off+rd*7+b)%L.length]:L[(off+sd)%L.length];
  return[ph+S.game+'-'+S.round+kind+b,txt.replace(/\{(\w)\}/g,(_,c)=>c==='A'?nm(A):c==='B'?nm(B):c==='a'?CH[ci(P()[A])[0]][0].toLowerCase():c==='n'?n:p),kind]}
-function hostTick(){const l=line();if(!l||l[0]===beatK)return;beatK=l[0];beatLine=l[1];const H=$('#host'),b=$('#bub');if(!l[1]){H.className='';return}
- b.textContent=l[1];b.className='';void b.offsetWidth;b.className='in';H.className='say talk';clearTimeout(hideT);hideT=setTimeout(()=>H.classList.remove('talk'),Math.min(4800,900+l[1].length*42));if(voice)speak(l[1])}
+function hostTick(){const on=voice();vb(on);if(on)$('#cap').textContent='';const l=line();if(!l||l[0]===beatK)return;beatK=l[0];beatLine=l[1];if(on&&l[1]&&view==='room')speak(l[1]);else $('#cap').textContent=l[1]}
 function speak(t){try{const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\b([A-Z]{3,})\b/g,w=>w.toLowerCase())),vs=y.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=vs.find(v=>/guy|davis|aaron|daniel|fred|male(?!.*female)|david|mark|alex|google uk english male/i.test(v.name)&&!/female/i.test(v.name))||vs[0]||null;u.rate=1.14;u.pitch=.82;u.volume=1;y.speak(u)}catch(e){}}
-const vb=()=>$('#vo').textContent=voice?'Voice on':'Voice off';
-$('#host').onclick=()=>{voice=!voice;store('eup-voice',voice?'1':'0');vb();if(voice)speak(beatLine||'Big Static, on the air!');else try{speechSynthesis.cancel()}catch(e){}};
-if(!window.speechSynthesis)$('#vo').style.display='none';vb();setInterval(hostTick,250);
+const vb=on=>{$('#bVo').textContent=on?'Announcer on':'Announcer off';$('#bVo').setAttribute('aria-pressed',on)};
+$('#bVo').onclick=()=>{const on=voice();voPref=on?'0':'1';store('eup-voice',voPref);if(on){try{speechSynthesis.cancel()}catch(e){}$('#cap').textContent=beatLine}else{if(!snd)$('#bSnd').click();speak(beatLine||'Welcome to the pyramid!')}vb(voice())};
+if(!window.speechSynthesis)$('#bVo').style.display='none';setInterval(hostTick,250);
 render();requestAnimationFrame(frame);
 </script></body></html>
